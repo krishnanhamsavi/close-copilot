@@ -1,0 +1,51 @@
+# Rent payments for a residential property portfolio.
+# Raw files follow a property management export layout: tenant ledger shows charges as
+# positive and receipts as negative, and periods are written MM/YYYY.
+dataset: rent
+display_name: Rent payments (property portfolio)
+ledger_kind: receivable        # receivable: control account is AR; payable: control account is AP
+entity_label: tenant
+control_account: "1200"
+cash_accounts: ["1000"]
+materiality: 2500          # single adjustment size above which a human must decide (also in the policy text)
+
+bank:
+  file: bank.csv
+  date_format: "%m/%d/%Y"
+  columns: {txn_id: BankTxnId, post_date: PostedDate, amount: Amount, description: Description,
+            reference: BankReference, counterparty: Payer}
+
+subledger:
+  file: tenant_ledger.csv
+  date_format: "%m/%d/%Y"
+  period_format: "%m/%Y"
+  columns: {entry_id: TranId, entity_id: TenantCode, doc_code: ChargeCode, doc_date: TranDate,
+            amount: Amount, reference: Reference, period: PostMonth, memo: Notes}
+  # sign converts the export sign into the canonical one:
+  #   cash documents: + means cash in, - means cash out
+  #   other documents: + increases what the entity owes (AR) or what we owe the entity (AP)
+  doc_codes:
+    RENT:    {doc_type: charge,   cash: false, sign: 1}
+    LATEFEE: {doc_type: fee,      cash: false, sign: 1}
+    NSFFEE:  {doc_type: fee,      cash: false, sign: 1}
+    CONC:    {doc_type: credit,   cash: false, sign: 1}
+    PMT:     {doc_type: payment,  cash: true,  sign: -1}
+    NSF:     {doc_type: reversal, cash: true,  sign: -1}
+
+gl:
+  file: gl_detail.csv
+  date_format: "%m/%d/%Y"
+  period_format: "%m/%Y"
+  columns: {je_id: JournalNo, line_no: LineNo, account: GLAccount, debit: Debit, credit: Credit,
+            period: PostMonth, je_date: JournalDate, source: SourceModule, source_id: SourceTranId, memo: LineMemo}
+
+chart:
+  file: chart.csv
+  columns: {account: GLAccount, name: AccountName, type: AccountType}
+  type_map: {"Cash": cash, "Receivable": AR, "Payable": AP, "Income": revenue,
+             "Contra Income": revenue, "Expense": expense, "Clearing": suspense}
+
+entities:
+  file: tenants.csv
+  columns: {entity_id: TenantCode, name: TenantName}
+  attributes: [Property, Unit, MonthlyRent, MoveInDate, Status]

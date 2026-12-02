@@ -1,0 +1,53 @@
+# Subscription billing for a B2B software company.
+# Raw files follow a billing system plus card processor export. Amounts are already signed
+# from the cash point of view, and card payments settle in daily payouts net of fees.
+dataset: subscriptions
+display_name: Subscription billing
+ledger_kind: receivable
+entity_label: customer
+control_account: "1200"
+cash_accounts: ["1000"]
+materiality: 2500          # single adjustment size above which a human must decide (also in the policy text)
+
+bank:
+  file: bank.csv
+  date_format: "%Y-%m-%d"
+  columns: {txn_id: id, post_date: date, amount: amount, description: memo,
+            reference: trace_number, counterparty: originator}
+
+subledger:
+  file: billing_ledger.csv
+  date_format: "%Y-%m-%d"
+  period_format: "%Y-%m"
+  columns: {entry_id: record_id, entity_id: customer_id, doc_code: type, doc_date: created,
+            amount: amount_usd, reference: reference, period: accounting_period, memo: description}
+  doc_codes:
+    invoice:        {doc_type: charge,   cash: false, sign: 1}
+    credit_note:    {doc_type: credit,   cash: false, sign: 1}
+    payment:        {doc_type: payment,  cash: true,  sign: 1}
+    refund:         {doc_type: reversal, cash: true,  sign: 1, control: false}
+    chargeback:     {doc_type: reversal, cash: true,  sign: 1}
+    processing_fee: {doc_type: fee,      cash: true,  sign: 1, control: false}
+    chargeback_fee: {doc_type: fee,      cash: true,  sign: 1, control: false}
+
+gl:
+  file: gl.csv
+  date_format: "%Y-%m-%d"
+  period_format: "%Y-%m"
+  columns: {je_id: entry_id, line_no: line, account: account_code, debit: dr, credit: cr,
+            period: period, je_date: entry_date, source: source, source_id: source_ref, memo: memo}
+
+chart:
+  file: accounts.csv
+  columns: {account: account_code, name: account_name, type: category}
+  type_map: {"cash": cash, "receivable": AR, "revenue": revenue, "contra_revenue": revenue,
+             "expense": expense, "suspense": suspense}
+
+entities:
+  file: customers.csv
+  columns: {entity_id: customer_id, name: company}
+  attributes: [plan, currency, monthly_price_usd, signup_date, payment_method]
+
+# Known pattern settings used by matching pass 4 (net of fee payouts).
+patterns:
+  net_of_fee: {fee_pct: 0.029, fee_fixed: 0.30, tolerance: 1.00}

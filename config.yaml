@@ -1,0 +1,53 @@
+# Close Copilot global configuration.
+# Dataset specific settings (column maps, chart of accounts roles) live in configs/<dataset>.yaml.
+
+datasets: [rent, subscriptions, ap]
+
+paths:
+  raw: data/raw                # generator output, dataset native column names
+  warehouse: data/warehouse    # canonical DuckDB per dataset (what the agent can read)
+  ground_truth: data/ground_truth   # planted issues and true links (evals only, never mounted for the agent)
+  review_db: data/review.duckdb     # human decisions and approved adjustments
+  results: evals/results
+
+close:
+  as_of_date: "2026-01-10"     # close date used for aging
+  age_buckets: [7, 30, 60]     # 0-7, 8-30, 31-60, 60+
+
+generate:
+  start_date: "2025-01-01"
+  months: 12
+  seeds: {rent: 101, subscriptions: 202, ap: 303}
+  # difficulty scales the noise that rules should still absorb (or fail to, on purpose)
+  difficulty:
+    standard: {max_lag_days: 3, truncate_ref_rate: 0.15, garble_ref_rate: 0.00, late_lag_rate: 0.00}
+    hard:     {max_lag_days: 3, truncate_ref_rate: 0.35, garble_ref_rate: 0.08, late_lag_rate: 0.06}
+
+matching:
+  date_window_days: 3          # pass 2 tolerance
+  ref_similarity: 0.88         # jaro-winkler on normalized references
+  group_window_days: 3         # pass 3 subset sum window
+  max_group_size: 6            # pass 3 subset sum cap
+  max_group_candidates: 24     # bounded search pool per bank line
+  nsf_window_days: 10          # pass 4 reversal lookback
+  variance_window_days: 5      # pass 4 same reference, different amount
+  duplicate_window_days: 5     # bank side duplicate detection
+
+agent:
+  model: claude-opus-5-5
+  effort: medium
+  prompt_version: v1
+  max_tokens: 16000
+  max_tool_calls: 8            # step cap per exception
+  max_result_rows: 25          # rows returned per search tool call
+  server_side_fallback: true   # retry a refused request on the API's default fallback model
+  # USD per million tokens, used for the cost log
+  pricing: {input: 4.00, output: 20.00, cache_write: 5.00, cache_read: 0.20}
+
+review:
+  # Stated assumptions for the close time comparison (not measured). See README.
+  minutes_manual_per_exception: 12
+  minutes_review_approved: 3
+  minutes_review_edited: 7
+  minutes_review_escalated: 12
+  minutes_review_rejected: 15   # reviewer reads a wrong draft, rejects it, then does the manual work

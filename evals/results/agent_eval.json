@@ -1,0 +1,199 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "overall": {
+    "exceptions": 99,
+    "root_cause_accuracy": 1.0,
+    "action_accuracy": 0.9596,
+    "fix_correct": 0.9596,
+    "entries_expected": 70,
+    "entry_exact": 1.0,
+    "entry_right_accounts_wrong_amount": 0.0,
+    "escalations": 6,
+    "escalation_precision": 0.3333,
+    "needs_human": 2,
+    "escalation_recall": 1.0,
+    "first_attempt_rejected": 0,
+    "forced_escalations": 0,
+    "errors": 0,
+    "cost_per_exception_usd": 0.0476,
+    "cost_total_usd": 4.71,
+    "latency_mean_s": 11.4,
+    "latency_p90_s": 14.2,
+    "tool_calls_mean": 5.95
+  },
+  "by_dataset": {
+    "rent": {
+      "exceptions": 40,
+      "root_cause_accuracy": 1.0,
+      "action_accuracy": 1.0,
+      "fix_correct": 1.0,
+      "entries_expected": 25,
+      "entry_exact": 1.0,
+      "entry_right_accounts_wrong_amount": 0.0,
+      "escalations": 1,
+      "escalation_precision": 1.0,
+      "needs_human": 1,
+      "escalation_recall": 1.0,
+      "first_attempt_rejected": 0,
+      "forced_escalations": 0,
+      "errors": 0,
+      "cost_per_exception_usd": 0.0428,
+      "cost_total_usd": 1.71,
+      "latency_mean_s": 10.9,
+      "latency_p90_s": 13.6,
+      "tool_calls_mean": 5.83,
+      "by_category": {
+        "credit_not_posted_to_gl": {
+          "n": 5,
+          "root_cause": 1.0,
+          "fix": 1.0
+        },
+        "duplicate_bank_deposit": {
+          "n": 5,
+          "root_cause": 1.0,
+          "fix": 1.0
+        },
+        "duplicate_document": {
+          "n": 5,
+          "root_cause": 1.0,
+          "fix": 1.0
+        },
+        "lump_or_batch_payment": {
+          "n": 5,
+          "root_cause": 1.0,
+          "fix": 1.0
+        },
+        "misapplied_payment": {
+          "n": 5,
+          "root_cause": 1.0,
+          "fix": 1.0
+        },
+        "nsf_return": {
+          "n": 5,
+          "root_cause": 1.0,
+          "fix": 1.0
+        },
+        "partial_payment": {
+          "n": 5,
+          "root_cause": 1.0,
+          "fix": 1.0
+        },
+        "proration_error": {
+          "n": 5,
+          "root_cause": 1.0,
+          "fix": 1.0
+        }
+      },
+      "confusions": []
+    },
+    "subscriptions": {
+      "exceptions": 34,
+      "root_cause_accuracy": 1.0,
+      "action_accuracy": 0.8824,
+      "fix_correct": 0.8824,
+      "entries_expected": 25,
+      "entry_exact": 1.0,
+      "entry_right_accounts_wrong_amount": 0.0,
+      "escalations": 4,
+      "escalation_precision": 0.0,
+      "needs_human": 0,
+      "escalation_recall": null,
+      "first_attempt_rejected": 0,
+      "forced_escalations": 0,
+      "errors": 0,
+      "cost_per_exception_usd": 0.0577,
+      "cost_total_usd": 1.96,
+      "latency_mean_s": 12.2,
+      "latency_p90_s": 18.3,
+      "tool_calls_mean": 5.97,
+      "by_category": {
+        "chargeback": {
+          "n": 5,
+          "root_cause": 1.0,
+          "fix": 0.2
+        },
+        "duplicate_document": {
+          "n": 5,
+          "root_cause": 1.0,
+          "fix": 1.0
+        },
+        "fx_difference": {
+          "n": 5,
+          "root_cause": 1.0,
+          "fix": 1.0
+        },
+        "processor_fee_unrecorded": {
+          "n": 5,
+          "root_cause": 1.0,
+          "fix": 1.0
+        },
+        "proration_error": {
+          "n": 5,
+          "root_cause": 1.0,
+          "fix": 1.0
+        },
+        "refund_timing": {
+          "n": 5,
+          "root_cause": 1.0,
+          "fix": 1.0
+        },
+        "rule_matching_gap": {
+          "n": 4,
+          "root_cause": 1.0,
+          "fix": 1.0
+        }
+      },
+      "confusions": []
+    },
+    "ap": {
+      "exceptions": 25,
+      "root_cause_accuracy": 1.0,
+      "action_accuracy": 1.0,
+      "fix_correct": 1.0,
+      "entries_expected": 20,
+      "entry_exact": 1.0,
+      "entry_right_accounts_wrong_amount": 0.0,
+      "escalations": 1,
+      "escalation_precision": 1.0,
+      "needs_human": 1,
+      "escalation_recall": 1.0,
+      "first_attempt_rejected": 0,
+      "forced_escalations": 0,
+      "errors": 0,
+      "cost_per_exception_usd": 0.0416,
+      "cost_total_usd": 1.04,
+      "latency_mean_s": 11.0,
+      "latency_p90_s": 13.4,
+      "tool_calls_mean": 6.12,
+      "by_category": {
+        "credit_not_posted_to_gl": {
+          "n": 5,
+          "root_cause": 1.0,
+          "fix": 1.0
+        },
+        "duplicate_document": {
+          "n": 5,
+          "root_cause": 1.0,
+          "fix": 1.0
+        },
+        "early_payment_discount": {
+          "n": 5,
+          "root_cause": 1.0,
+          "fix": 1.0
+        },
+        "misapplied_payment": {
+          "n": 5,
+          "root_cause": 1.0,
+          "fix": 1.0
+        },
+        "short_payment": {
+          "n": 5,
+          "root_cause": 1.0,
+          "fix": 1.0
+        }
+      },
+      "confusions": []
+    }
+  }
+}

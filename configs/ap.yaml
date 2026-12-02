@@ -1,0 +1,45 @@
+# Supplier invoices (accounts payable).
+# Raw files follow an ERP AP extract: document amounts are always positive, bank payments are
+# negative, and fiscal periods are written 2025P03.
+dataset: ap
+display_name: Supplier invoices (AP)
+ledger_kind: payable
+entity_label: vendor
+control_account: "2000"
+cash_accounts: ["1000"]
+materiality: 10000
+
+bank:
+  file: bank.csv
+  date_format: "%d-%b-%Y"
+  columns: {txn_id: TXN_ID, post_date: VALUE_DATE, amount: AMOUNT, description: NARRATIVE,
+            reference: CHECK_OR_REF, counterparty: BENEFICIARY}
+
+subledger:
+  file: ap_ledger.csv
+  date_format: "%d-%b-%Y"
+  period_format: "%YP%m"
+  columns: {entry_id: DOC_ID, entity_id: VENDOR_NO, doc_code: DOC_TYPE, doc_date: DOC_DATE,
+            amount: DOC_AMOUNT, reference: DOC_REF, period: FISCAL_PERIOD, memo: LINE_DESC}
+  doc_codes:
+    INV:  {doc_type: charge,  cash: false, sign: 1}
+    CM:   {doc_type: credit,  cash: false, sign: -1}
+    DISC: {doc_type: credit,  cash: false, sign: -1}
+    PAY:  {doc_type: payment, cash: true,  sign: -1}
+
+gl:
+  file: gl_journal.csv
+  date_format: "%d-%b-%Y"
+  period_format: "%YP%m"
+  columns: {je_id: JE_NUMBER, line_no: JE_LINE, account: ACCOUNT, debit: DEBIT_AMT, credit: CREDIT_AMT,
+            period: FISCAL_PERIOD, je_date: JE_DATE, source: JE_SOURCE, source_id: SOURCE_DOC, memo: DESCRIPTION}
+
+chart:
+  file: coa.csv
+  columns: {account: ACCOUNT, name: DESCRIPTION, type: ACCT_TYPE}
+  type_map: {"BANK": cash, "RECV": AR, "PAYB": AP, "INC": revenue, "EXP": expense, "SUSP": suspense}
+
+entities:
+  file: vendors.csv
+  columns: {entity_id: VENDOR_NO, name: VENDOR_NAME}
+  attributes: [TERMS, CATEGORY]

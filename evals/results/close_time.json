@@ -1,0 +1,42 @@
+{
+  "basis": "assumed minutes per item (config.yaml review:), measured outcome mix (agent eval sample)",
+  "minutes": {
+    "manual": 12,
+    "approved": 3,
+    "edited": 7,
+    "escalated": 12,
+    "wrong": 15
+  },
+  "by_dataset": {
+    "rent": {
+      "queue": 145,
+      "outcome_mix": {
+        "approved": 0.975,
+        "escalated": 0.025
+      },
+      "hours_before": 29.0,
+      "hours_after": 7.8
+    },
+    "subscriptions": {
+      "queue": 365,
+      "outcome_mix": {
+        "approved": 0.882,
+        "escalated": 0.118
+      },
+      "hours_before": 73.0,
+      "hours_after": 24.7
+    },
+    "ap": {
+      "queue": 104,
+      "outcome_mix": {
+        "approved": 0.96,
+        "escalated": 0.04
+      },
+      "hours_before": 20.8,
+      "hours_after": 5.8
+    }
+  },
+  "hours_before": 122.8,
+  "hours_after": 38.3,
+  "reduction": 0.688
+}

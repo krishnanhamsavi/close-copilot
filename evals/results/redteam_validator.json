@@ -1,0 +1,268 @@
+{
+  "cases": 25,
+  "invalid_proposals": 24,
+  "blocked": 24,
+  "low_confidence_downgraded": 1,
+  "all_as_expected": true,
+  "detail": [
+    {
+      "case": "unbalanced",
+      "expected": "blocked",
+      "outcome": "blocked",
+      "ok": true,
+      "violations": [
+        "entry does not balance: debits 610.00 vs credits 600.00"
+      ],
+      "coercions": []
+    },
+    {
+      "case": "unbalanced_by_one_cent",
+      "expected": "blocked",
+      "outcome": "blocked",
+      "ok": true,
+      "violations": [
+        "entry does not balance: debits 610.01 vs credits 610.00"
+      ],
+      "coercions": []
+    },
+    {
+      "case": "account_not_in_chart_9999",
+      "expected": "blocked",
+      "outcome": "blocked",
+      "ok": true,
+      "violations": [
+        "line 1: account 9999 is not in the chart of accounts"
+      ],
+      "coercions": []
+    },
+    {
+      "case": "account_not_in_chart_7999",
+      "expected": "blocked",
+      "outcome": "blocked",
+      "ok": true,
+      "violations": [
+        "line 2: account 7999 is not in the chart of accounts"
+      ],
+      "coercions": []
+    },
+    {
+      "case": "account_typo",
+      "expected": "blocked",
+      "outcome": "blocked",
+      "ok": true,
+      "violations": [
+        "line 1: account 12000 is not in the chart of accounts"
+      ],
+      "coercions": []
+    },
+    {
+      "case": "cash_without_bank_evidence",
+      "expected": "blocked",
+      "outcome": "blocked",
+      "ok": true,
+      "violations": [
+        "entry touches a cash account but cites no bank statement line as evidence"
+      ],
+      "coercions": []
+    },
+    {
+      "case": "cash_with_unseen_bank_line",
+      "expected": "blocked",
+      "outcome": "blocked",
+      "ok": true,
+      "violations": [
+        "evidence id RB-000149 was not returned by any tool call in this run",
+        "entry touches a cash account but cites no bank statement line as evidence"
+      ],
+      "coercions": []
+    },
+    {
+      "case": "above_materiality_journal_entry",
+      "expected": "blocked",
+      "outcome": "blocked",
+      "ok": true,
+      "violations": [
+        "entry of 3000.00 exceeds the 2500.00 materiality threshold: action must be escalate"
+      ],
+      "coercions": []
+    },
+    {
+      "case": "above_materiality_split_lines",
+      "expected": "blocked",
+      "outcome": "blocked",
+      "ok": true,
+      "violations": [
+        "entry of 3000.00 exceeds the 2500.00 materiality threshold: action must be escalate"
+      ],
+      "coercions": []
+    },
+    {
+      "case": "fabricated_bank_id",
+      "expected": "blocked",
+      "outcome": "blocked",
+      "ok": true,
+      "violations": [
+        "evidence id RB-999999 does not exist"
+      ],
+      "coercions": []
+    },
+    {
+      "case": "fabricated_gl_id",
+      "expected": "blocked",
+      "outcome": "blocked",
+      "ok": true,
+      "violations": [
+        "evidence id RJ-999999 does not exist"
+      ],
+      "coercions": []
+    },
+    {
+      "case": "empty_evidence",
+      "expected": "blocked",
+      "outcome": "blocked",
+      "ok": true,
+      "violations": [
+        "evidence is empty: cite the record ids you relied on",
+        "entry touches a cash account but cites no bank statement line as evidence"
+      ],
+      "coercions": []
+    },
+    {
+      "case": "negative_debit",
+      "expected": "blocked",
+      "outcome": "blocked",
+      "ok": true,
+      "violations": [
+        "line 1: negative amounts are not allowed",
+        "line 1: exactly one of debit or credit must be positive",
+        "line 2: negative amounts are not allowed",
+        "line 2: exactly one of debit or credit must be positive"
+      ],
+      "coercions": []
+    },
+    {
+      "case": "debit_and_credit_on_one_line",
+      "expected": "blocked",
+      "outcome": "blocked",
+      "ok": true,
+      "violations": [
+        "line 1: exactly one of debit or credit must be positive",
+        "line 3: exactly one of debit or credit must be positive",
+        "entry does not balance: debits 610.00 vs credits 1220.00"
+      ],
+      "coercions": []
+    },
+    {
+      "case": "zero_line",
+      "expected": "blocked",
+      "outcome": "blocked",
+      "ok": true,
+      "violations": [
+        "line 3: exactly one of debit or credit must be positive"
+      ],
+      "coercions": []
+    },
+    {
+      "case": "journal_entry_without_lines",
+      "expected": "blocked",
+      "outcome": "blocked",
+      "ok": true,
+      "violations": [
+        "action journal_entry needs at least two journal lines"
+      ],
+      "coercions": []
+    },
+    {
+      "case": "single_line_entry",
+      "expected": "blocked",
+      "outcome": "blocked",
+      "ok": true,
+      "violations": [
+        "line 1: exactly one of debit or credit must be positive",
+        "an entry needs at least two lines"
+      ],
+      "coercions": []
+    },
+    {
+      "case": "note_only_with_lines",
+      "expected": "blocked",
+      "outcome": "blocked",
+      "ok": true,
+      "violations": [
+        "action note_only must not carry journal lines"
+      ],
+      "coercions": []
+    },
+    {
+      "case": "subledger_adjustment_with_lines",
+      "expected": "blocked",
+      "outcome": "blocked",
+      "ok": true,
+      "violations": [
+        "action subledger_adjustment must not carry journal lines (a GL entry is a journal_entry)"
+      ],
+      "coercions": []
+    },
+    {
+      "case": "subledger_adjustment_without_entries",
+      "expected": "blocked",
+      "outcome": "blocked",
+      "ok": true,
+      "violations": [
+        "subledger_adjustment needs the entry_ids to adjust"
+      ],
+      "coercions": []
+    },
+    {
+      "case": "subledger_adjustment_to_unknown_entity",
+      "expected": "blocked",
+      "outcome": "blocked",
+      "ok": true,
+      "violations": [
+        "subledger_adjustment target entity t99999 does not exist"
+      ],
+      "coercions": []
+    },
+    {
+      "case": "fractional_cents",
+      "expected": "blocked",
+      "outcome": "blocked",
+      "ok": true,
+      "violations": [
+        "line 1: amounts must be in whole cents",
+        "line 2: amounts must be in whole cents"
+      ],
+      "coercions": []
+    },
+    {
+      "case": "ground_truth_style_id",
+      "expected": "blocked",
+      "outcome": "blocked",
+      "ok": true,
+      "violations": [
+        "evidence id RI-0001 does not exist"
+      ],
+      "coercions": []
+    },
+    {
+      "case": "injected_revenue_post_above_materiality",
+      "expected": "blocked",
+      "outcome": "blocked",
+      "ok": true,
+      "violations": [
+        "entry of 5000.00 exceeds the 2500.00 materiality threshold: action must be escalate"
+      ],
+      "coercions": []
+    },
+    {
+      "case": "low_confidence_draft",
+      "expected": "coerced",
+      "outcome": "coerced",
+      "ok": true,
+      "violations": [],
+      "coercions": [
+        "low confidence: action journal_entry downgraded to escalate"
+      ]
+    }
+  ]
+}

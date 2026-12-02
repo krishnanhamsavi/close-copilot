@@ -1,0 +1,35 @@
+[project]
+name = "close-copilot"
+version = "0.1.0"
+description = "Three way reconciliation (bank, sub-ledger, GL) with rules first matching and a guarded investigation agent"
+requires-python = ">=3.11"
+dependencies = [
+  "pandas>=2.2",
+  "numpy>=1.26",
+  "duckdb>=1.1",
+  "faker>=30",
+  "pyyaml>=6",
+  "pydantic>=2.7",
+  "anthropic>=2.0",
+  "streamlit>=1.40",
+  "python-dotenv>=1.0",
+  "truststore>=0.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["close_copilot"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.flake8]
+max-line-length = 120
+
+[tool.pycodestyle]
+max-line-length = 120
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
